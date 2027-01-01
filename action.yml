@@ -1,0 +1,17 @@
+name: ReceiptGate
+description: Fail-closed proof-of-completion gate for AI agent PRs
+inputs:
+  contract:
+    description: Path to the task contract JSON
+    required: true
+    default: receiptgate.contract.json
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - shell: bash
+      run: |
+        pip install "${{ github.action_path }}"
+        receiptgate verify "${{ inputs.contract }}"
