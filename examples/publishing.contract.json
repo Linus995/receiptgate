@@ -1,0 +1,7 @@
+{
+  "task": "Publish today's post and prove it is live",
+  "checks": [
+    {"type": "file", "name": "cover image rendered fresh", "path": "dist/cover.png", "min_bytes": 10000, "fresh_within_seconds": 86400},
+    {"type": "http", "name": "post URL returns the title", "url": "https://example.com/posts/today", "expect_status": 200, "body_contains": "Today's title"}
+  ]
+}
