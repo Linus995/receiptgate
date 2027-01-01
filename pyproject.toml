@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "receiptgate"
+version = "0.1.0"
+description = "Fail-closed proof-of-completion gate for AI agents: contract checks, hash-chained receipts, MCP server, GitHub Action"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Linus995" }]
+keywords = ["ai-agents", "codex", "claude-code", "mcp", "verification", "quality-gate"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.scripts]
+receiptgate = "receiptgate.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Linus995/receiptgate"
+
+[tool.setuptools.packages.find]
+where = ["src"]
