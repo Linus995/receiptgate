@@ -1,0 +1,7 @@
+{
+  "task": "Fix the parser bug and prove it",
+  "checks": [
+    {"type": "command", "name": "test suite passes", "run": "python -m pytest -q", "expect_exit": 0},
+    {"type": "git_scope", "name": "only parser and its tests changed", "allowed_paths": ["src/parser.py", "tests/test_parser.py"]}
+  ]
+}
