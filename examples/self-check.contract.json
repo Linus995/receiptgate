@@ -1,0 +1,7 @@
+{
+  "task": "ReceiptGate verifies itself",
+  "checks": [
+    {"type": "command", "name": "unit tests pass", "run": "PYTHONPATH=src python3 -m unittest discover -s tests", "expect_exit": 0},
+    {"type": "file", "name": "README exists", "path": "README.md", "contains": "ReceiptGate"}
+  ]
+}
